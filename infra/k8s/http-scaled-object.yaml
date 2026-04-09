@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: quirky-suman-016406166c-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-333445-coll-33f92e71db0449a084f7a0bb91c94a4c/ # e.g. /infallible-naveen-... quirky-suman-016406166c/
+  scaleTargetRef:
+    name: quirky-suman-016406166c-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: quirky-suman-016406166c-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

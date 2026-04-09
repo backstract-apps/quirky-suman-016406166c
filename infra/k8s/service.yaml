@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: quirky-suman-016406166c-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: quirky-suman-016406166c
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
